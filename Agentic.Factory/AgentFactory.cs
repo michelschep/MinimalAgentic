@@ -1,22 +1,13 @@
-using System.ClientModel;
 using System.ClientModel.Primitives;
-using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
-using System.Text;
-using A2A;
 using Azure.AI.OpenAI;
-using Azure.AI.Projects;
-using Azure.AI.Projects.OpenAI;
 using Azure.Identity;
 using Microsoft.Agents.AI;
-using Microsoft.Agents.AI.Workflows;
 using Microsoft.Extensions.AI;
 using Microsoft.Extensions.Logging;
 using OpenAI.Chat;
 using OpenAI.Responses;
-using ChatMessage = Microsoft.Extensions.AI.ChatMessage;
-using ModelContextProtocol.Client;
-using ModelContextProtocol.Protocol;
+
 #pragma warning disable KMEXP00
 
 namespace Agentic.Factory;
