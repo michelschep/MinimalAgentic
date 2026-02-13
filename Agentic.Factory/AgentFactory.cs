@@ -21,7 +21,7 @@ public static class AgentFactory
 
     const string SourceName = "OpenTelemetryAspire.ConsoleApp";
 
-    public static ILoggerFactory LoggerFactory { get; set; } 
+    public static ILoggerFactory? LoggerFactory { get; set; } 
 
     public static async Task<AIAgent> CreateNamedAgentAsync(string name)
     {
@@ -40,6 +40,11 @@ en de vragensteller een professioneel antwoord te geven!
 
     public static AIAgent CreateMafAgent(string name, string description, string instructions, List<AITool>? tools = null)
     {
+        if (LoggerFactory == null)
+        {
+            throw new InvalidOperationException("LoggerFactory must be initialized before creating agents. Call AgentFactory.LoggerFactory = loggerFactory first.");
+        }
+
 #pragma warning disable OPENAI001
         //ChatClient chatClient = CreateChatClient(); // Bij deze client werkt web search niet
         ResponsesClient chatClient = CreateOpenAIResponseClient(); // Bij deze chatClient werkt web search
@@ -92,6 +97,11 @@ en de vragensteller een professioneel antwoord te geven!
 
     public static AzureOpenAIClient CreateOpenAIClient(string foundry = DefaultFoundry)
     {
+        if (LoggerFactory == null)
+        {
+            throw new InvalidOperationException("LoggerFactory must be initialized before creating OpenAI clients. Call AgentFactory.LoggerFactory = loggerFactory first.");
+        }
+
         AzureOpenAIClient azureOpenAiClient = new AzureOpenAIClient(
             new Uri($"https://{foundry}.openai.azure.com/"),
             new AzureCliCredential(), new AzureOpenAIClientOptions
